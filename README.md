@@ -1,6 +1,6 @@
 # C28 hyperdiamond: a dynamical-stability check
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24154048.svg)](https://doi.org/10.5281/zenodo.24154048)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24154047.svg)](https://doi.org/10.5281/zenodo.24154047)
 
 C28 hyperdiamond is a hypothetical carbon crystal proposed in 1992: diamond's lattice with a 28-atom fullerene cage on every site. It has been studied with density-functional theory (DFT) but never synthesised.
 
@@ -14,7 +14,7 @@ The speaker also talked about potential for producing a hyperdiamond, a crystal 
 
 When I did, I found that the idea is over thirty years old and that the main calculations date from the 1990s. I could not find a recent study asking a basic question: would the structure hold together, or would its own vibrations pull it apart? That question can be tested on a laptop, so I tested it.
 
-I am an A-level student, not a researcher. This is a screening result with clear limits, which are set out above. My aim is to add one small, checkable piece of evidence and to make everything open, so that anyone with better tools can confirm it, correct it, or take it further.
+I am an A-level student, not a researcher. This is a screening result with clear limits, which are set out below. My aim is to add one small, checkable piece of evidence and to make everything open, so that anyone with better tools can confirm it, correct it, or take it further.
 
 ## Result
 
@@ -81,7 +81,7 @@ At 1500 K, single bonds stretched past 1.9 Å in 7 of 60 snapshots and returned 
 
 ### Related structures (MACE-MP-0 medium, screening only)
 
-The same relaxation and phonon test on two relatives of hyperdiamond. Neither has been checked with DFT here.
+The same relaxation and phonon test on two relatives of hyperdiamond. Hyperlonsdaleite has since been checked with DFT at the zone centre (see below). C28C has not.
 
 | | C28 hyperdiamond | Hyperlonsdaleite | C28C |
 |---|---|---|---|
@@ -94,7 +94,7 @@ The same relaxation and phonon test on two relatives of hyperdiamond. Neither ha
 | Imaginary modes | none | none | none |
 | Phonon supercell | 2×2×2, 448 atoms | 2×2×1, 448 atoms | 3×3×3, 783 atoms |
 
-- **Hyperlonsdaleite** is almost equal in energy to hyperdiamond, 4 meV per atom higher. Seifert et al. (2005) reported the two phases as nearly isoenergetic. Its softest mode is very low, 0.22 THz, and the potential underestimated the corresponding hyperdiamond mode by a factor of two against DFT, so this one in particular needs a DFT check before anything is claimed.
+- **Hyperlonsdaleite** is almost equal in energy to hyperdiamond, 4 meV per atom higher. Seifert et al. (2005) reported the two phases as nearly isoenergetic. Its softest mode is very low, 0.22 THz, and the potential underestimated the corresponding hyperdiamond mode by a factor of two against DFT, so it was checked with DFT. At the zone centre, DFT (PBE) finds no imaginary modes, with the softest mode at 0.57 THz and an energy 4 meV per atom above hyperdiamond. Stability away from the zone centre still rests on the machine-learned potential.
 - **C28C** comes out lower in energy than hyperdiamond, as Zeger et al. (1995) found with LDA (0.453 against 0.744 eV/atom there). On relaxation it forms six extra bonds of 1.59 Å between neighbouring cages; the 1995 paper reported the same bonds at 1.64 Å. It has no soft cage-rotation mode, because those extra bonds lock the cages in place.
 
 ### C28 with silicon, germanium or tin (MACE-MP-0 medium, screening only)
@@ -121,7 +121,7 @@ Caveats: C28Si and C28Ge used a smaller supercell because the larger one did not
 
 ## What this is not
 
-- **The DFT phonons cover the zone centre only.** They were computed in the 56-atom primitive cell, so they test the Γ point. Stability away from Γ rests on the machine-learned potential. A full DFT dispersion needs a 448-atom supercell, which is beyond the free computing used here.
+- **The DFT phonons cover the zone centre only.** They were computed in the primitive cell (56 atoms for hyperdiamond, 112 for hyperlonsdaleite), so they test the Γ point. Stability away from Γ rests on the machine-learned potential. A full DFT dispersion for hyperdiamond needs a 448-atom supercell, which is beyond the free computing used here.
 - **The machine-learned models are imperfect on carbon.** For diamond they give:
 
   | Model | Cell edge (measured 3.567 Å) | Highest phonon (measured 1332 cm⁻¹) |
@@ -132,7 +132,7 @@ Caveats: C28Si and C28Ge used a smaller supercell because the larger one did not
 
   No single model gets both right, and they place hyperdiamond's highest mode near 1200 cm⁻¹ where DFT gives 1504 cm⁻¹.
 - **Three sizes of one model family are not three independent methods.**
-- **One functional, one set of settings.** PBE with a 45 Ry cutoff and a 2×2×2 k-point mesh. No convergence study, no van der Waals correction, no second functional.
+- **One functional, one set of settings.** PBE with a 45 Ry cutoff and a 2×2×2 k-point mesh (2×2×1 for hyperlonsdaleite). No convergence study, no van der Waals correction, no second functional.
 - **Harmonic and short.** The phonons are harmonic at zero temperature. The molecular dynamics covers 3 ps in a 56-atom cell, which can show that a structure does not fall apart at once, not that it survives for long.
 - **Stable does not mean makeable.** The structure is 0.57 eV per atom above diamond, and nobody knows how to assemble oriented C28 cages.
 - **Prior work not fully reviewed.** I have not read Seifert, Enyashin and Heine (2005) in full. Its abstract lists structures, energies, electronic spectra and bulk moduli, not phonons, but I cannot rule out that stability was addressed there or elsewhere.
@@ -143,7 +143,9 @@ Done: DFT relaxation and zone-centre phonons, machine-learned phonons across the
 
 Also done at screening level: hyperlonsdaleite, C28C, and C28Si, C28Ge and C28Sn.
 
-Next: a DFT check of hyperlonsdaleite's very soft mode, and a full read of the earlier literature.
+Also done with DFT: hyperlonsdaleite relaxation and zone-centre phonons.
+
+Next: a full read of the earlier literature.
 
 ## Method
 
@@ -151,7 +153,7 @@ Next: a DFT check of hyperlonsdaleite's very soft mode, and a full read of the e
 2. **Relaxation.** Cell and atoms relaxed together (ASE BFGS with a Frechet cell filter) to forces below 0.005 eV/Å.
 3. **Phonons.** Finite displacements of 0.01 Å with phonopy: 10 symmetry-distinct displacements of a 448-atom (2×2×2) or 1512-atom (3×3×3) supercell of the 56-atom primitive cell.
 4. **Control.** The same procedure on diamond, to measure each model's error on a known material.
-5. **DFT.** Quantum ESPRESSO (conda-forge build), PBE, PAW pseudopotential `C.pbe-n-kjpaw_psl.1.0.0`, 45 / 360 Ry cutoffs, 2×2×2 k-points (8×8×8 for diamond). Variable-cell relaxation, then 10 symmetry-distinct displacements of 0.03 Å in the primitive cell. It runs on GitHub Actions; see `.github/workflows/dft.yml` and `dft/`.
+5. **DFT.** Quantum ESPRESSO (conda-forge build), PBE, PAW pseudopotential `C.pbe-n-kjpaw_psl.1.0.0`, 45 / 360 Ry cutoffs, 2×2×2 k-points (8×8×8 for diamond, 2×2×1 for hyperlonsdaleite). Variable-cell relaxation, then symmetry-distinct displacements of 0.03 Å in the primitive cell: 10 for hyperdiamond, 34 for hyperlonsdaleite and 1 for diamond. It runs on GitHub Actions; see `.github/workflows/dft.yml` and `dft/`.
 6. **Soft mode, elastic constants, molecular dynamics.** `hyperdiamond-stability/extras.py`. Elastic constants from strains of ±0.5% with atoms relaxed at each strain. Molecular dynamics with a Langevin thermostat and a 1 fs step.
 
 ## Reproduce
@@ -212,7 +214,7 @@ Runs without a suffix used the medium model and a 2×2×2 supercell.
 
 If you use this work, please cite it using `CITATION.cff` (GitHub shows a "Cite this repository" button).
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24154048
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24154047
 
 - Code: MIT licence, see `LICENSE`.
 - Text, data and figures: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. Reuse is welcome with credit.
